@@ -239,6 +239,9 @@ find_latest <- function(blob_pattern, dir, container_url) {
 #===============#
 #   Utilities   #
 #===============#
+#' Convert hex to base64
+#' @name hex2base64
+#' @export
 hex2base64 <- function(hex_str) {
     hex <- sapply(seq(1, nchar(hex_str), by = 2),
                   function(x) substr(hex_str, x, x + 1))
@@ -247,6 +250,9 @@ hex2base64 <- function(hex_str) {
     return(out)
 }
 
+#' Get local file properties
+#' @name local_props
+#' @export
 local_props <- function (fn) {
     if (file.exists(fn) == FALSE) {
         stop(paste0(fn, " not found!"))
@@ -259,6 +265,9 @@ local_props <- function (fn) {
     return(prop_list)
 }
 
+#' Get blob file properties
+#' @name blob_props
+#' @export
 blob_props <- function(blob_fn, cont) {
     props <- AzureStor::get_storage_properties(cont, blob_fn)
     prop_list <- list(
