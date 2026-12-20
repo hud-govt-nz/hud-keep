@@ -169,17 +169,6 @@ read_blob_data <- function(blob_fn, container_url, f = NA, ...) {
     return(blob_df)
 }
 
-#' [DEPRECATED] Read blob file using custom function
-#'
-#' Use read_blob_data() instead
-#' @name read_blob_using
-#' @param blob_fn Blob filename (including path)
-#' @param container_url Azure container URL (e.g. "https://dlprojectsdataprod.blob.core.windows.net/bot-outputs")
-#' @param f Custom function
-#' @param ... Additional parameters for custom function
-#' @export
-read_blob_using <- read_blob_data
-
 #' List stored
 #'
 #' List all the files stored in the blob.
