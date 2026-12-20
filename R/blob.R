@@ -152,10 +152,8 @@ read_blob_data <- function(blob_fn, container_url, f = NA, ...) {
         f <- f
     } else if (extension == ".rds") {
         f <- readr::read_rds
-    } else if (extension == ".csv") {
-        f <- readr::read_csv
-    } else if (extension == ".tsv") {
-        f <- readr::read_tsv
+    } else if (extension %in% c(".csv", ".tsv")) {
+        f <- readr::read_delim
     } else if (extension == ".xls" || extension == ".xlsx") {
         f <- readxl::read_excel
     } else {
