@@ -305,12 +305,12 @@ get_container <- function(container_url) {
         auth_type <- NULL
     }
 
-    token <-
+    token <- suppressMessages(
         AzureAuth::get_azure_token(
             resource = "https://storage.azure.com",
             tenant = "9e9b3020-3d38-48a6-9064-373bc7b156dc", # "hud.govt.nz" tenancy
             app = "c6c4300b-9ff3-4946-8f30-e0aa59bdeaf5", # "Blob Reporting App - System Intelligence" app
-            auth_type = auth_type)
+            auth_type = auth_type))
 
     endp_key <- AzureStor::storage_endpoint(resource, token = token)
     cont <- AzureStor::storage_container(endp_key, container)
