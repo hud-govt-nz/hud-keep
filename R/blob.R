@@ -211,6 +211,29 @@ list_local <- function(trg_path, full.names = FALSE) {
         do.call(rbind, file_props)))
 }
 
+#' List runs
+#'
+#' List all the runs stored in the blob.
+#' @name list_runs
+#' @param project_name Project name (e.g. "property-history")
+#' @param normal_only Only include normal runs (i.e. named as "YYYY-MM-DD")
+#' @export
+list_runs <- function(project_name, container_url, normal_only = FALSE) {
+    runs <- 
+        hud.keep::list_stored(project_name, container_url) |>
+        mutate(run_name = str_extract(name, ".+/outputs/([^/]+)/.+", group = 1)) |>
+        filter(!is.na(run_name)) |>
+        distinct(run_name) |>
+        arrange(desc(run_name))
+
+    if (normal_only) {
+        runs <-
+            runs |>
+            filter(grepl("^\\d{4}-\\d{2}-\\d{2}$", run_name))
+    }
+    return(runs)
+}
+
 #' Find latest
 #'
 #' Finds the latest version of a file stored on the blob. The last file,
